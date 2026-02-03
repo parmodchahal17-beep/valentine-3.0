@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noyo, Will You Be My Valentine? 💖</title>
+<style>
+  /* ----- BODY ----- */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf4, #e0f7fa);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ----- BOX ----- */
+  .box {
+    position: relative;
+    background: #ffffffcc;
+    backdrop-filter: blur(12px);
+    padding: 50px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.4);
+  }
+
+  h1 {
+    color: #ff6f91;
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: #7a7a7a;
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+
+  /* ----- BUTTONS ----- */
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: absolute;
+  }
+
+  #yesBtn {
+    background: #ff8fab;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 70%;
+    box-shadow: 0 5px 15px rgba(255, 143, 171, 0.5);
+  }
+
+  #yesBtn:hover {
+    transform: translateX(-50%) scale(1.1);
+    background: #ff6f91;
+  }
+
+  #noBtn {
+    background: #cdb4db;
+    color: white;
+    top: 70%;
+    left: 30%;
+    box-shadow: 0 5px 15px rgba(205, 180, 219, 0.5);
+  }
+
+  /* ----- FLOATING HEARTS ----- */
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  /* ----- SPARKLES ----- */
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite ease-in-out alternate;
+  }
+
+  @keyframes twinkle {
+    from { transform: scale(0.5); opacity: 0.3; }
+    to { transform: scale(1.5); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Noyo, will you be my Valentine? 💖</h1>
+  <p>Click YES if your heart says yes ❤️</p>
+  <button id="yesBtn">YES 😍</button>
+  <button id="noBtn">NO 🙈</button>
+</div>
+
+<!-- ----- SONG ----- -->
+<audio id="loveSong" src="https://www.bensound.com/bensound-music/bensound-lovely.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const loveSong = document.getElementById("loveSong");
+
+// NO button runs away super fast
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// YES button dances
+let yesX = 50, yesY = 70;
+let yesDirectionX = 1, yesDirectionY = 1;
+
+function moveYesBtn() {
+  yesX += yesDirectionX * (Math.random() * 5 + 3); // speed
+  yesY += yesDirectionY * (Math.random() * 3 + 2);
+
+  if(yesX > 90 || yesX < 10) yesDirectionX *= -1;
+  if(yesY > 90 || yesY < 60) yesDirectionY *= -1;
+
+  yesBtn.style.left = yesX + "%";
+  yesBtn.style.top = yesY + "%";
+  requestAnimationFrame(moveYesBtn);
+}
+moveYesBtn();
+
+// YES button clicked
+yesBtn.addEventListener("click", () => {
+  loveSong.play();
+  alert("YAYYY Noyo! ❤️ You just made me the happiest!");
+  
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+
+  // optional: make YES button static after click
+  yesBtn.style.position = "fixed";
+  yesBtn.style.left = "50%";
+  yesBtn.style.top = "80%";
+  yesBtn.style.transform = "translateX(-50%)";
+});
+
+// Sparkles in background
+setInterval(() => {
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 2000);
+}, 200);
+</script>
+
+</body>
+</html>
